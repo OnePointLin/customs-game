@@ -253,7 +253,7 @@ svg{display:block}
 <canvas id="fx"></canvas>
 <script>
 'use strict';
-const VERSION='版本 2026.12.31 08:50',KEY='customs-v1';
+const VERSION='版本 2026.12.31 17:29',KEY='customs-v1';
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.random()*n|0,pick=a=>a[rnd(a.length)],chance=p=>Math.random()<p;
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -414,6 +414,7 @@ const dstr=t=>{const d=new Date(t);return d.getFullYear()+'.'+p2(d.getMonth()+1)
 
 // 配件和衣服只是干擾，不列入判斷。青蛙眼睛在頭頂、兔子耳朵太長，有些配件戴不了
 const ACOK=s=>s===6?[0,2,3]:s===1?[0,1,2,3,4,6]:[0,1,2,3,4,5,6];
+const BARE=s=>ACOK(s).filter(a=>!['glasses','beanie','straw'].includes(AC_[a]));
 const FT={e:3,o:5,b:4},FN={e:'眼睛',o:'嘴巴',b:'眉毛'};
 function look(n){
   const s=rnd(SP.length);
@@ -469,6 +470,7 @@ function makeP(who,n,r,td,force){
     if(k==='d')p.date=td+DAY*(n<52?(chance(.5)?-1:1)*(20+rnd(60)):(chance(.5)?-1:1)*(1+rnd(9)));
   }
   if(n===0||chance(Math.min(.85,.35+n*.02)))redress(p.photo);     // 戴不同配件的本人照
+  if(!BARE(p.photo.s).includes(p.photo.a))p.photo.a=pick(BARE(p.photo.s));     // 護照照片不能戴帽子和眼鏡
   p.items=shuf(p.items);place(p.items,n);
   p.bad=violations(p,r,td);
   return p;
